@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SportZal | Intern gjennomgang</title>
+    <meta
+      name="description"
+      content="Intern portal for SportZal-ansatte: kvalitetsgjennomgang, protokoller og oppfølging."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./staff.js" defer></script>
+  </head>
+  <body class="staff-page" data-api-base="http://localhost:4000">
+    <a class="skip-link" href="#main-content">Hopp til hovedinnhold</a>
+    <header class="staff-header">
+      <div class="staff-brand">
+        <a class="logo" href="./index.html">SportZal</a>
+        <p>Intern portal for ansatte</p>
+      </div>
+      <div class="staff-status" id="staff-status" role="status" aria-live="polite">
+        Krever autorisasjon
+      </div>
+    </header>
+    <main id="main-content">
+      <section class="staff-access" aria-labelledby="access-title">
+        <div class="access-card">
+          <p class="eyebrow">Tilgangskontroll</p>
+          <h1 id="access-title">Bekreft at du er autorisert</h1>
+          <p>
+            Denne siden er kun for SportZal-ansatte og inneholder interne rutiner. Bekreft tilgang
+            med personalkoden før du fyller ut skjemaet. Koden roteres jevnlig av administrasjonen.
+          </p>
+          <form id="staff-access-form" aria-describedby="access-feedback" autocomplete="off">
+            <label for="access-code">
+              Personalkode
+              <div class="code-field">
+                <input
+                  type="password"
+                  id="access-code"
+                  name="accessCode"
+                  inputmode="text"
+                  autocomplete="off"
+                  required
+                  minlength="6"
+                  aria-required="true"
+                />
+                <button type="button" class="cta ghost" id="toggle-code" aria-pressed="false">
+                  Vis
+                </button>
+              </div>
+            </label>
+            <button type="submit" class="cta primary">Lås opp skjema</button>
+            <p class="form-feedback" id="access-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <aside class="access-note" aria-live="polite">
+          <h2>Hurtige retningslinjer</h2>
+          <ul>
+            <li>Del aldri koden på e-post eller sosiale medier.</li>
+            <li>Loggfør hendelser så snart som mulig etter gjennomgang.</li>
+            <li>Beskriv tiltak og ansvarlig trener for oppfølging.</li>
+            <li>Marker status «Lukket» når tiltak er verifisert.</li>
+          </ul>
+          <p>
+            Merk: Denne løsningen kjører i nettleseren. For sensitiv informasjon må du bruke
+            administrasjonssystemet.
+          </p>
+        </aside>
+      </section>
+      <section
+        class="member-ledger"
+        id="member-ledger"
+        aria-labelledby="ledger-heading"
+        hidden
+        data-guarded="true"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">Medlemsregister</p>
+          <h2 id="ledger-heading">Oversikt over betalinger og utløp</h2>
+          <p>
+            Registrer nye kunder eller oppdater betalinger, og få full kontroll på når medlemskap
+            utløper slik at faktura kan sendes i tide. Data hentes fra MySQL via API-et.
+          </p>
+        </div>
+        <div class="ledger-grid">
+          <form class="member-form" id="member-form" aria-describedby="member-form-help">
+            <div class="form-heading">
+              <h3>Registrer eller oppdater betaling</h3>
+              <p id="member-form-help">
+                Alle felt er obligatoriske. Lagring på et eksisterende kundenummer overstyrer
+                gjeldende utløpsdato.
+              </p>
+            </div>
+            <div class="form-grid">
+              <label for="customer-id">
+                Kundenummer
+                <input
+                  type="text"
+                  id="customer-id"
+                  name="customerId"
+                  inputmode="numeric"
+                  pattern="[0-9]{3,}"
+                  required
+                />
+              </label>
+              <label for="first-name">
+                Fornavn
+                <input type="text" id="first-name" name="firstName" autocomplete="given-name" required />
+              </label>
+              <label for="last-name">
+                Etternavn
+                <input
+                  type="text"
+                  id="last-name"
+                  name="lastName"
+                  autocomplete="family-name"
+                  required
+                />
+              </label>
+              <label for="paid-through">
+                Betalt til og med
+                <input type="month" id="paid-through" name="paidThrough" required />
+              </label>
+            </div>
+            <button type="submit" class="cta primary">Lagre betaling</button>
+            <p class="form-feedback" id="member-feedback" role="status" aria-live="polite"></p>
+          </form>
+          <div class="ledger-panel">
+            <div class="ledger-controls">
+              <label class="search-field" for="member-search">
+                Filter
+                <input
+                  type="search"
+                  id="member-search"
+                  name="memberSearch"
+                  placeholder="Søk på kundenr eller navn"
+                  spellcheck="false"
+                  aria-describedby="member-search-help"
+                />
+              </label>
+              <p class="help-text" id="member-search-help">
+                Listen oppdateres mens du skriver. Statusmerkene viser hvor lenge medlemskapet varer.
+              </p>
+              <div class="status-legend" aria-hidden="true">
+                <span><span class="status-dot status-ok"></span>Aktiv</span>
+                <span><span class="status-dot status-soon"></span>Utløper snart</span>
+                <span><span class="status-dot status-expired"></span>Utløpt</span>
+              </div>
+            </div>
+            <div class="ledger-table" role="region" aria-live="polite" aria-label="Medlemsoversikt">
+              <table>
+                <caption>Registrerte medlemmer</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Kundenr</th>
+                    <th scope="col">Navn</th>
+                    <th scope="col">Betalt til og med</th>
+                  </tr>
+                </thead>
+                <tbody id="member-table-body"></tbody>
+              </table>
+              <p class="empty-state" id="member-empty-state" hidden>
+                Ingen medlemmer registrert ennå. Legg inn den første betalingen via skjemaet.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="review-workflow"
+        id="review-workflow"
+        aria-labelledby="review-heading"
+        hidden
+        data-guarded="true"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">Intern logg</p>
+          <h2 id="review-heading">Gjennomgang og tiltaksplan</h2>
+          <p>
+            Skjemaet brukes til ukentlige runder i salen, sikkerhetskontroller og oppfølging av
+            kundesaker. Oppføringene lagres lokalt i nettleseren til teamet ditt.
+          </p>
+        </div>
+        <div class="review-grid">
+          <form class="review-form" id="review-form" aria-describedby="review-feedback">
+            <div class="form-heading">
+              <h3>Registrer ny gjennomgang</h3>
+              <p>
+                Fyll ut alle obligatoriske felter. Du kan endre status for en sak senere ved å
+                lagre den på nytt med samme referanse.
+              </p>
+            </div>
+            <div class="form-grid">
+              <label for="review-date">
+                Dato
+                <input type="date" id="review-date" name="reviewDate" required />
+              </label>
+              <label for="member-ref">
+                Kundenummer / referanse
+                <input type="text" id="member-ref" name="memberRef" placeholder="f.eks. 3090" required />
+              </label>
+              <label for="trainer-name">
+                Ansvarlig trener
+                <input type="text" id="trainer-name" name="trainerName" required />
+              </label>
+              <label for="review-type">
+                Område
+                <select id="review-type" name="reviewType" required>
+                  <option value="">Velg</option>
+                  <option value="utstyr">Maskiner & utstyr</option>
+                  <option value="sikkerhet">Sikkerhet & HMS</option>
+                  <option value="kunde">Kundehendelse</option>
+                  <option value="renhold">Renhold & komfort</option>
+                </select>
+              </label>
+              <label for="priority">
+                Prioritet
+                <select id="priority" name="priority" required>
+                  <option value="low">Lav</option>
+                  <option value="medium">Middels</option>
+                  <option value="high">Høy</option>
+                </select>
+              </label>
+              <label for="status">
+                Status
+                <select id="status" name="status" required>
+                  <option value="open">Åpen</option>
+                  <option value="in-progress">Under arbeid</option>
+                  <option value="closed">Lukket</option>
+                </select>
+              </label>
+            </div>
+            <label for="summary">
+              Oppsummering
+              <textarea
+                id="summary"
+                name="summary"
+                rows="4"
+                placeholder="Kort beskrivelse av funn eller hendelse"
+                required
+              ></textarea>
+            </label>
+            <label for="actions">
+              Tiltak / oppfølging
+              <textarea
+                id="actions"
+                name="actions"
+                rows="3"
+                placeholder="Planlagte tiltak, dato og ansvarlig"
+              ></textarea>
+            </label>
+            <fieldset class="checklist">
+              <legend>Sjekkliste</legend>
+              <label>
+                <input type="checkbox" name="checklist" value="equipment" />
+                Utstyr kontrollert
+              </label>
+              <label>
+                <input type="checkbox" name="checklist" value="cleanliness" />
+                Renhold bekreftet
+              </label>
+              <label>
+                <input type="checkbox" name="checklist" value="incident" />
+                Hendelsesrapport sendt
+              </label>
+            </fieldset>
+            <button type="submit" class="cta primary">Lagre gjennomgang</button>
+            <p class="form-feedback" id="review-feedback" role="status" aria-live="polite"></p>
+          </form>
+          <div class="review-log">
+            <div class="review-log-header">
+              <h3>Historikk</h3>
+              <label for="status-filter" class="filter-field">
+                Filter
+                <select id="status-filter">
+                  <option value="all">Alle status</option>
+                  <option value="open">Åpne</option>
+                  <option value="in-progress">Under arbeid</option>
+                  <option value="closed">Lukket</option>
+                </select>
+              </label>
+            </div>
+            <ul class="timeline" id="review-timeline" aria-live="polite" aria-label="Historikk"></ul>
+            <p class="empty-state" id="review-empty" hidden>
+              Ingen registreringer enda. Lagre din første gjennomgang for å bygge historikken.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
